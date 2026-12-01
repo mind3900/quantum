@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko" data-lv="easy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양자 세계 산책</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for adults in their 50s: calm, warm, large type, no jargon first
+   IDEA a science-museum hall: each room has one working experiment you press buttons on
+   PICTURE the double-slit lab on a black screen, dots piling into stripes as you fire
+   COLOUR white ground, ink, laser red as the lead, cobalt blue for "observing", soft grey panels
+   TYPE IBM Plex Sans KR 700 for titles, 400 for text, 18px base, enlargeable
+   LAYOUT laptop: title row, then lab 2/3 + guide 1/3; rooms alternate text and experiment; phone stacks title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f13);--ink:light-dark(#15161a,#eef0f4);--mute:light-dark(#525866,#aab0bc);--red:light-dark(#d4361f,#ff6a55);--blue:light-dark(#2340d0,#8ea2ff);--panel:light-dark(#f2f3f6,#171920);--line:light-dark(#d9dde4,#2c2f39);--z:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(18px*var(--z));scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:1.1rem;margin:0 0 .3em}
+p{margin:0 0 .9em;max-width:38em}
+.lead{font-size:1.1rem;color:var(--mute);margin-top:.5em}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.zoom{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.scroll{display:flex;gap:8px;overflow-x:auto;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll a:hover{border-color:var(--red);color:var(--red)}
+.btn{font:inherit;font-weight:600;font-size:1rem;min-height:50px;padding:0 1.1em;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn:focus-visible,input:focus-visible,.scroll a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:color-mix(in srgb,var(--red) 85%,#000)}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{min-height:44px;font-size:.9rem;padding:0 .9em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.lab{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.fig{position:relative;min-height:420px;border-radius:16px;overflow:hidden;background:#07080b}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.guide{display:flex;flex-direction:column;gap:6px}
+.status{background:var(--panel);border-left:5px solid var(--red);border-radius:10px;padding:14px 16px;font-size:1.05rem;min-height:6.5em}
+.status.obs{border-left-color:var(--blue)}
+.count{font-size:.95rem;color:var(--mute)}
+.count b{color:var(--ink);font-variant-numeric:tabular-nums}
+ol.steps{margin:4px 0 0;padding-left:1.3em}
+ol.steps li{margin-bottom:4px}
+.note{font-size:.9rem;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.alt .card{background:var(--bg)}
+.band:not(.alt) .card{background:var(--panel);border-color:transparent}
+.analogy{background:color-mix(in srgb,var(--red) 9%,transparent);border-radius:12px;padding:14px 16px;margin:12px 0}
+.analogy b{color:var(--red)}
+.limit{font-size:.92rem;color:var(--mute)}
+.coinbox{perspective:700px;display:grid;place-items:center;height:210px}
+.coin{width:150px;height:150px;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.coin.spin{animation:spin .55s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;font-weight:700;backface-visibility:hidden;box-shadow:inset 0 0 0 8px rgba(0,0,0,.12),inset -10px -14px 0 rgba(0,0,0,.08)}
+.front{background:#f0bf45;color:#5b3d00}
+.back{background:#c7cbd4;color:#262a33;transform:rotateY(180deg)}
+.coin.tail{transform:rotateY(180deg)}
+.state{text-align:center;font-weight:700;font-size:1.1rem;min-height:1.7em}
+label.rl{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-top:8px}
+label.rl output{color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);cursor:pointer}
+.tally{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:.95rem}
+.bar{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar.b i{background:var(--blue)}
+.tally span:last-child,.tally .n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.curves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cfig{position:relative;height:170px;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
+.cfig svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:.9rem;color:var(--mute);margin-top:4px}
+.cap b{color:var(--ink)}
+.tun{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;min-height:200px}
+.zone{display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.zone .d{width:12px;height:12px;border-radius:50%;background:var(--mute);opacity:.55}
+.zone.r .d{background:var(--red);opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+.wall{background:repeating-linear-gradient(45deg,#6b7180 0 6px,#8a909e 6px 12px);border-radius:6px;transition:width .3s;width:20px}
+.zl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;font-size:.85rem;color:var(--mute);margin-top:6px}
+.zl span:last-child{text-align:right}
+.big{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;color:var(--red);line-height:1.1;font-variant-numeric:tabular-nums}
+.boxes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;position:relative}
+.box{border-radius:14px;background:var(--bg);border:2px solid var(--line);padding:16px;text-align:center}
+.box h3{font-size:1rem;color:var(--mute);font-weight:600}
+.arrow{font-size:3.6rem;line-height:1.2;font-weight:700;height:1.3em;color:var(--mute)}
+.arrow.up{color:var(--red)}.arrow.down{color:var(--blue)}
+.life{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.life .card h3{display:flex;gap:10px;align-items:center}
+.life .card h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+.life .card p{font-size:.95rem;margin:0}
+.quiz{display:grid;gap:16px}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.q .opts .btn{text-align:left;font-weight:400;border-width:1px;border-color:var(--line);padding:10px 14px;line-height:1.45;height:auto}
+.q .opts .btn.ok{border:2px solid #1f8a4c;background:color-mix(in srgb,#1f8a4c 14%,transparent)}
+.q .opts .btn.no{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.fb{margin-top:8px;font-size:.95rem;min-height:1.4em}
+.sum li{margin-bottom:6px}
+footer{color:var(--mute);font-size:.85rem}
+[data-lv=easy] .full{display:none!important}
+[data-lv=full] .easy{display:none!important}
+.level{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border-radius:14px;padding:12px 16px;max-width:1240px;margin:0 auto}
+.level b{font-size:1.05rem}
+.level .hint{color:var(--mute);font-size:.9rem;flex-basis:100%}
+.level .btn{min-width:8em}
+@media(max-width:900px){.lab,.two{grid-template-columns:minmax(0,1fr)}.two>.exp{order:2}}
+@media(max-width:600px){.fig{min-height:320px}.curves{grid-template-columns:minmax(0,1fr)}.arrow{font-size:2.8rem}}
+@media(prefers-reduced-motion:reduce){.coin.spin{animation:none}.coin,.bar i,.wall{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px">
+ <div class="wrap top">
+  <div>
+   <h1>양자 세계 산책</h1>
+   <p class="lead full">아주 작은 세계는 우리가 아는 상식과 다르게 움직입니다. 수식 없이, 버튼을 눌러 직접 실험하며 알아보세요.</p>
+   <p class="lead easy">눈에 안 보일 만큼 작은 세계에서는 신기한 일이 일어납니다. 어려운 말 없이, 버튼을 눌러 보며 하나씩 구경해 보세요.</p>
+  </div>
+  <div class="zoom" role="group" aria-label="글자 크기">글자 크기
+   <button class="btn sm" id="z1" aria-pressed="true">보통</button>
+   <button class="btn sm" id="z2" aria-pressed="false">크게</button>
+   <button class="btn sm" id="z3" aria-pressed="false">아주 크게</button>
+  </div>
+ </div>
+ <div class="level" role="group" aria-label="설명 수준">
+  <b>설명 수준</b>
+  <button class="btn sm" id="lvE" aria-pressed="true">쉽게 보기</button>
+  <button class="btn sm" id="lvF" aria-pressed="false">자세히 보기</button>
+  <span class="hint" id="lvHint">쉽게 보기: 짧은 문장과 생활 속 비유로 설명합니다. 실험은 똑같이 해 볼 수 있어요.</span>
+ </div>
+</header>
+<nav aria-label="목차"><div class="scroll">
+ <a href="#slit">빛은 알갱이? 물결?</a><a href="#super">중첩</a><a href="#uncert">불확정성</a><a href="#tunnel">터널링</a><a href="#entangle">얽힘</a><a href="#life">생활 속 양자</a><a href="#quiz">확인 퀴즈</a>
+</div></nav>
+
+<section class="band" id="slit"><div class="wrap">
+ <h2><span class="full">빛은 알갱이일까, 물결일까</span><span class="easy">빛은 공일까, 물결일까</span></h2>
+ <div class="lab">
+  <div class="fig"><canvas id="cv" aria-label="이중슬릿 실험: 레이저에서 쏜 알갱이가 두 개의 틈을 지나 스크린에 점으로 찍힙니다"></canvas></div>
+  <div class="guide">
+   <div class="status" id="st" aria-live="polite">레이저가 빛 알갱이를 한 개씩 쏩니다. 알갱이 앞에는 틈이 두 개 뚫린 벽이 있어요. 스크린에 어떤 모양이 생길지 예상해 보세요.</div>
+   <div class="count">스크린에 찍힌 점 <b id="cnt">0</b>개</div>
+   <div class="row">
+    <button class="btn pri" id="one">하나씩 쏘기</button>
+    <button class="btn" id="auto" aria-pressed="false">빠르게 쏘기</button>
+    <button class="btn" id="obs" aria-pressed="false">관측 장치 켜기</button>
+    <button class="btn sm" id="clr">지우기</button>
+   </div>
+   <ol class="steps full">
+    <li>‘하나씩 쏘기’를 몇 번 눌러 보세요. 점이 아무 데나 찍히는 것 같지요.</li>
+    <li>‘빠르게 쏘기’로 수천 개를 모아 보세요. 줄무늬가 나타납니다.</li>
+    <li>‘관측 장치’를 켜서 어느 틈으로 갔는지 지켜보며 다시 쏘아 보세요.</li>
+   </ol>
+   <ol class="steps easy">
+    <li>‘빠르게 쏘기’를 눌러 보세요.</li>
+    <li>스크린에 줄무늬가 생기는지 보세요.</li>
+    <li>‘관측 장치 켜기’를 누르고 다시 쏘아 보세요. 줄무늬가 어떻게 되나요?</li>
+   </ol>
+  </div>
+ </div>
+ <div class="two" style="margin-top:28px;align-items:start">
+  <div class="easy">
+   <h3>무엇이 신기한가요?</h3>
+   <p>공을 벽 구멍 두 개에 던지면 벽 뒤에는 두 줄로 자국이 남겠지요. 그런데 아주 작은 빛 알갱이를 던지면 <b>여러 줄의 줄무늬</b>가 생깁니다. 줄무늬는 물결이 만드는 모양이에요.</p>
+   <p>즉, 빛 알갱이는 <b>공처럼</b> 한 점에 콕 맞으면서도 <b>물결처럼</b> 두 구멍을 한꺼번에 지나갑니다.</p>
+   <p>더 신기한 점은 ‘어느 구멍으로 가나?’ 하고 <b>지켜보기만 해도</b> 줄무늬가 사라진다는 것입니다. 작은 세계에서는 보는 것만으로 결과가 달라져요.</p>
+  </div>
+  <div class="card easy">
+   <h3>정말 이런 일이 있나요?</h3>
+   <p style="margin:0">네. 과학자들이 실제로 알갱이를 하나씩 쏘아 똑같은 줄무늬를 얻었습니다. 화면은 그 실험을 쉽게 흉내 낸 것이에요.</p>
+  </div>
+  <div class="full">
+   <h3>무엇이 이상한가요?</h3>
+   <p>알갱이를 <b>한 번에 하나씩</b> 쏘는데도 줄무늬가 생깁니다. 줄무늬는 물결 두 개가 겹칠 때 생기는 무늬예요. 알갱이 하나가 마치 물결처럼 <b>두 틈을 동시에</b> 지나 스스로와 겹친 셈입니다.</p>
+   <p>그런데 어느 틈으로 지나가는지 <b>지켜보기 시작하면</b> 줄무늬가 사라지고 평범한 두 줄만 남습니다. 보는 행위 자체가 결과를 바꾸는 것, 이것이 양자역학의 출발점입니다.</p>
+  </div>
+  <div class="card full">
+   <h3>실제로 있었던 실험</h3>
+   <p style="margin:0">1989년 일본 히타치 연구소는 전자를 정말로 한 개씩 쏘아 이 줄무늬가 점점 쌓이는 장면을 찍었습니다. 위 화면은 그 결과를 단순하게 흉내 낸 것입니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="super"><div class="wrap two">
+ <div class="easy">
+  <h2>중첩: 보기 전에는 아직 몰라요</h2>
+  <p>동전을 탁자 위에서 팽이처럼 돌려 보세요. 도는 동안에는 <b>앞도 뒤도 아니지요.</b> 손으로 탁 멈추는 순간 앞이나 뒤로 정해집니다.</p>
+  <p>아주 작은 알갱이도 비슷합니다. 보기 전에는 여러 모습이 <b>섞여 있다가</b>, 보는 순간 하나로 정해져요. 이것을 ‘중첩’이라고 부릅니다.</p>
+  <div class="analogy"><b>해 보기</b> ‘관측하기’를 누르면 동전이 멈춥니다. ‘100번 관측’을 누르면 앞과 뒤가 몇 번씩 나오는지 막대로 보여 줘요.</div>
+ </div>
+ <div class="full">
+  <h2>중첩: 보기 전에는 정해지지 않았다</h2>
+  <p>양자 세계의 입자는 관측하기 전까지 여러 상태가 <b>겹쳐 있는</b> 상태로 있습니다. 이를 ‘중첩’이라고 합니다. 관측하는 순간 그중 하나로 정해집니다.</p>
+  <div class="analogy"><b>비유</b> 탁자 위에서 빙글빙글 도는 동전을 떠올려 보세요. 돌고 있는 동안은 앞면도 뒷면도 아닙니다. 손으로 탁 덮어 확인하는 순간 하나로 정해지지요.</div>
+  <p>앞면이 나올 확률을 바꿔 가며 여러 번 관측해 보세요. 한 번 한 번은 예측할 수 없지만, 많이 모으면 정해 둔 비율에 가까워집니다. 양자역학이 알려 주는 것은 바로 이 <b>확률</b>입니다.</p>
+  <p class="limit">비유의 한계: 실제 동전은 우리가 모를 뿐 이미 어느 쪽인지 정해져 있습니다. 양자 중첩은 관측 전에 정말로 정해져 있지 않다는 점이 다릅니다.</p>
+ </div>
+ <div class="card exp">
+  <div class="coinbox"><div class="coin spin" id="coin"><div class="face front">앞</div><div class="face back">뒤</div></div></div>
+  <div class="state" id="cst">도는 중: 앞과 뒤가 겹친 상태</div>
+  <label class="rl" for="pr">앞면이 나올 확률 <output id="pro">50%</output></label>
+  <input type="range" id="pr" min="10" max="90" step="5" value="50">
+  <div class="row">
+   <button class="btn pri" id="look">관측하기</button>
+   <button class="btn" id="spin">다시 돌리기</button>
+   <button class="btn" id="look100">100번 관측</button>
+  </div>
+  <div class="tally">
+   <span>앞</span><div class="bar"><i id="bh" style="width:0"></i></div><span class="n" id="nh">0번</span>
+   <span>뒤</span><div class="bar b"><i id="bt" style="width:0"></i></div><span class="n" id="nt">0번</span>
+  </div>
+  <button class="btn sm" id="creset" style="margin-top:12px">기록 지우기</button>
+ </div>
+</div></section>
+
+<section class="band" id="uncert"><div class="wrap two">
+ <div class="card exp">
+  <label class="rl" for="ux">위치를 얼마나 정확히 잴까요? <output id="uxo">보통</output></label>
+  <input type="range" id="ux" min="0" max="100" value="50">
+  <div class="curves">
+   <div><div class="cfig"><svg id="cx" aria-label="위치의 퍼짐"></svg></div><div class="cap"><b>위치</b> 퍼진 정도 <b id="vx"></b></div></div>
+   <div><div class="cfig"><svg id="cp" aria-label="속도의 퍼짐"></svg></div><div class="cap"><b class="full">속도(운동량)</b><b class="easy">빠르기</b> 퍼진 정도 <b id="vp"></b></div></div>
+  </div>
+  <p class="cap full" style="margin-top:10px">두 값을 곱하면 항상 같은 크기 이상입니다. 하나를 좁히면 다른 하나가 넓어집니다.</p>
+  <p class="cap easy" style="margin-top:10px">한쪽을 좁히면 다른 쪽이 넓어져요. 시소처럼 함께 움직입니다.</p>
+ </div>
+ <div class="easy">
+  <h2>불확정성: 둘 다 정확히 알 수는 없어요</h2>
+  <p>달리는 자동차를 사진으로 찍는다고 생각해 보세요.</p>
+  <div class="analogy"><b>빨리 찍으면</b> 차는 또렷하게 나오지만, 얼마나 빨리 달리는지는 알 수 없어요.<br><b>천천히 찍으면</b> 차가 길게 번져서 빠르기는 짐작되지만, 정확히 어디 있는지는 흐려져요.</div>
+  <p>작은 알갱이도 <b>‘어디 있는지’</b>와 <b>‘얼마나 빠른지’</b>를 한꺼번에 정확히 알 수 없습니다. 막대를 움직여 보세요. 한쪽 산이 뾰족해지면 다른 쪽 산은 넓게 퍼집니다.</p>
+ </div>
+ <div class="full">
+  <h2>불확정성: 둘 다 정확히 알 수는 없다</h2>
+  <p>입자가 <b>어디에 있는지</b>와 <b>얼마나 빨리 움직이는지</b>를 동시에 정확하게 아는 것은 불가능합니다. 측정 기계가 나빠서가 아니라 자연의 성질입니다.</p>
+  <div class="analogy"><b>비유</b> 달리는 자동차를 사진으로 찍는다고 생각해 보세요. 셔터를 아주 빠르게 하면 차의 위치는 선명하지만 얼마나 빨리 달리는지 알 수 없습니다. 셔터를 느리게 하면 흐릿한 궤적으로 속도는 짐작되지만 정확한 위치는 흐려집니다.</div>
+  <p>왼쪽 막대를 움직여 보세요. 위치 그래프를 뾰족하게 만들수록 속도 그래프는 넓게 퍼집니다.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="tunnel"><div class="wrap two">
+ <div class="easy">
+  <h2>터널링: 벽을 통과하는 알갱이</h2>
+  <p>벽에 공을 던지면 언제나 튕겨 나오지요. 그런데 아주 작은 알갱이는 <b>가끔 벽을 쓱 통과</b>합니다. 마치 벽에 몰래 터널이 있는 것처럼요.</p>
+  <p>벽이 <b>두꺼울수록</b> 통과하는 일은 <b>드물어집니다.</b> 막대로 벽 두께를 바꾸고 공을 던져 보세요.</p>
+  <div class="analogy"><b>알고 계셨나요?</b> 해가 빛나는 것도, USB 메모리에 사진이 저장되는 것도 이 신기한 통과 덕분입니다.</div>
+ </div>
+ <div class="full">
+  <h2>터널링: 벽을 뚫고 지나가는 입자</h2>
+  <p>공을 벽에 던지면 반드시 튕겨 나옵니다. 그런데 아주 작은 입자는 넘을 힘이 없는 벽도 <b>일정한 확률로 통과</b>합니다. 입자가 물결처럼 벽 너머까지 조금 번져 있기 때문입니다.</p>
+  <p>벽이 두꺼워질수록 통과할 확률은 매우 빠르게 줄어듭니다. 벽 두께를 바꾸고 공을 던져 보세요.</p>
+  <div class="analogy"><b>생활 속 예</b> 태양이 빛나는 것도 수소 원자핵이 서로 밀어내는 벽을 터널링으로 넘어 합쳐지기 때문입니다. USB 메모리(플래시 메모리)도 전자가 얇은 막을 터널링으로 드나들며 정보를 저장합니다.</div>
+ </div>
+ <div class="card exp">
+  <label class="rl" for="wt">벽 두께 <output id="wto">3</output></label>
+  <input type="range" id="wt" min="1" max="8" value="3">
+  <div class="row" style="align-items:center;justify-content:space-between">
+   <div><div class="big" id="tp">9.1%</div><div class="cap"><span class="full">통과할 확률 (단순화한 모형)</span><span class="easy">벽을 통과할 가능성</span></div></div>
+   <button class="btn pri" id="throw">공 100개 던지기</button>
+  </div>
+  <div class="tun"><div class="zone" id="tl"></div><div class="wall" id="wall"></div><div class="zone r" id="tr"></div></div>
+  <div class="zl"><span>튕겨 나온 공 <b id="nb">0</b></span><span></span><span>통과한 공 <b id="np">0</b></span></div>
+  <p class="cap" style="margin-top:10px">일상 세계의 공이었다면 통과한 공은 언제나 0개입니다.</p>
+ </div>
+</div></section>
+
+<section class="band" id="entangle"><div class="wrap two">
+ <div class="card exp">
+  <div class="boxes">
+   <div class="box"><h3>서울의 상자</h3><div class="arrow" id="aA">?</div><div class="cap" id="tA">아직 열지 않음</div></div>
+   <div class="box"><h3>뉴욕의 상자</h3><div class="arrow" id="aB">?</div><div class="cap" id="tB">아직 열지 않음</div></div>
+  </div>
+  <div class="row">
+   <button class="btn pri" id="open">두 상자 열기</button>
+   <button class="btn" id="open10">10쌍 연속 열기</button>
+   <button class="btn sm" id="ereset">기록 지우기</button>
+  </div>
+  <div class="count">열어 본 쌍 <b id="ne">0</b>쌍 중 서로 반대로 나온 쌍 <b id="no">0</b>쌍</div>
+ </div>
+ <div class="easy">
+  <h2>얽힘: 멀리 있어도 짝꿍처럼</h2>
+  <p>특별하게 짝지은 알갱이 두 개를 하나는 서울, 하나는 뉴욕 상자에 넣었습니다.</p>
+  <p>서울 상자를 열어 <b>위(↑)</b>가 나오면, 뉴욕 상자는 열자마자 <b>꼭 아래(↓)</b>가 나옵니다. 몇 번을 해도 언제나 반대예요.</p>
+  <p>열기 전에는 둘 다 정해지지 않았는데도, 멀리 떨어진 두 알갱이가 <b>서로 맞춘 듯</b> 행동합니다. 이것을 ‘얽힘’이라고 부릅니다.</p>
+ </div>
+ <div class="full">
+  <h2>얽힘: 멀리 떨어져도 이어진 한 쌍</h2>
+  <p>두 입자를 특별한 방식으로 만들면 아무리 멀리 떼어 놓아도 <b>한 몸처럼</b> 행동합니다. 이를 ‘얽힘’이라고 합니다. 한쪽을 열어 위(↑)가 나오면, 다른 쪽은 열어 보는 즉시 언제나 아래(↓)입니다.</p>
+  <p>각각의 결과는 열기 전까지 정해져 있지 않은데도 둘의 관계는 항상 맞아떨어집니다. 이 현상을 실험으로 증명한 과학자 세 명이 2022년 노벨 물리학상을 받았습니다.</p>
+  <p class="limit">흔히 장갑 한 켤레를 나눠 담는 비유를 씁니다. 하지만 장갑은 처음부터 왼쪽·오른쪽이 정해져 있다는 점에서 반쪽짜리 비유입니다. 또 얽힘을 이용해 빛보다 빠르게 메시지를 보낼 수는 없습니다. 각자의 결과는 무작위라서, 둘이 연락해 비교해 봐야 관계를 알 수 있기 때문입니다.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="life"><div class="wrap">
+ <h2>이미 우리 곁에 있는 양자역학</h2>
+ <p class="full">양자역학은 실험실 속 이야기만이 아닙니다. 오늘 아침 손에 든 물건 대부분이 양자역학 덕분에 만들어졌습니다.</p>
+ <p class="easy">작은 세계의 신기한 규칙을 알아낸 덕분에, 우리가 매일 쓰는 물건들이 만들어졌어요.</p>
+ <div class="life easy">
+  <div class="card"><h3>스마트폰</h3><p>휴대폰 속 작은 칩은 작은 세계의 규칙을 이용해 만듭니다.</p></div>
+  <div class="card"><h3>LED 전등</h3><p>전기를 아끼는 LED 불빛도 작은 세계의 규칙으로 빛을 냅니다.</p></div>
+  <div class="card"><h3>병원의 MRI</h3><p>수술 없이 몸속을 사진처럼 들여다보는 기계입니다.</p></div>
+  <div class="card"><h3>자동차 내비게이션</h3><p>아주 정확한 시계가 있어야 내 위치를 알 수 있는데, 그 시계가 이 규칙을 씁니다.</p></div>
+  <div class="card"><h3>햇빛</h3><p>해가 빛나는 것도 벽을 통과하는 알갱이 덕분입니다.</p></div>
+  <div class="card"><h3>미래의 컴퓨터</h3><p>‘양자컴퓨터’라는 새로운 컴퓨터를 세계 여러 나라가 만들고 있습니다.</p></div>
+ </div>
+ <div class="life full">
+  <div class="card"><h3>스마트폰과 컴퓨터</h3><p>반도체 속 전자가 어떻게 움직이는지 양자역학으로 계산해 설계합니다. 이 계산 없이는 반도체 칩을 만들 수 없습니다.</p></div>
+  <div class="card"><h3>LED 조명과 레이저</h3><p>전자가 정해진 에너지 계단을 내려올 때 특정한 색의 빛을 냅니다. 바코드 계산대와 레이저 수술도 같은 원리입니다.</p></div>
+  <div class="card"><h3>병원의 MRI</h3><p>몸속 수소 원자핵이 가진 양자적 성질(스핀)을 자석과 전파로 읽어 내 몸 안을 사진처럼 보여 줍니다.</p></div>
+  <div class="card"><h3>내비게이션 GPS</h3><p>위성에 실린 원자시계는 원자가 내는 아주 일정한 진동으로 시간을 잽니다. 이 정확한 시간이 있어야 위치를 알 수 있습니다.</p></div>
+  <div class="card"><h3>태양 빛</h3><p>앞에서 본 터널링 덕분에 태양 속 원자핵이 합쳐지며 에너지를 냅니다. 양자역학이 없다면 햇빛도 없습니다.</p></div>
+  <div class="card"><h3>양자컴퓨터와 양자암호</h3><p>중첩과 얽힘을 계산과 보안에 직접 쓰려는 기술입니다. 아직 개발 중이지만 세계 여러 나라가 앞다투어 연구하고 있습니다.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap two" style="align-items:start">
+ <div>
+  <h2>확인 퀴즈</h2>
+  <p><span class="full">오늘 산책을 잘 기억하고 있는지 가볍게 풀어 보세요. 답을 누르면 바로 설명이 나옵니다.</span><span class="easy">틀려도 괜찮아요. 답을 누르면 바로 설명이 나옵니다.</span></p>
+  <div class="card">
+   <h3>한 줄로 정리하면</h3>
+   <ul class="sum easy" style="margin:0;padding-left:1.2em">
+    <li>작은 알갱이는 공 같기도 하고 물결 같기도 해요.</li>
+    <li>보기 전엔 정해지지 않았다가, 보는 순간 정해져요.</li>
+    <li>어디 있는지와 얼마나 빠른지를 함께 알 수는 없어요.</li>
+    <li>가끔은 벽도 통과해요.</li>
+    <li>짝지은 두 알갱이는 멀리 있어도 결과가 이어져 있어요.</li>
+   </ul>
+   <ul class="sum full" style="margin:0;padding-left:1.2em">
+    <li>작은 입자는 알갱이이면서 물결처럼 행동합니다.</li>
+    <li>보기 전에는 여러 가능성이 겹쳐 있고, 보는 순간 하나로 정해집니다.</li>
+    <li>위치와 속도를 동시에 정확히 알 수는 없습니다.</li>
+    <li>입자는 넘을 수 없는 벽도 가끔 통과합니다.</li>
+    <li>얽힌 두 입자는 멀리 떨어져도 결과가 서로 연결됩니다.</li>
+   </ul>
+  </div>
+  <p class="count" style="margin-top:16px">맞힌 문제 <b id="score">0</b> / 4</p>
+ </div>
+ <div class="quiz" id="qz"></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">이 앱의 실험 화면은 이해를 돕기 위해 실제 물리 현상을 단순하게 흉내 낸 모형입니다.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rnd=Math.random;
+/* 글자 크기 */
+const zs={z1:1,z2:1.15,z3:1.3};
+function setZ(k){document.documentElement.style.setProperty('--z',zs[k]);for(const id in zs)$(id).setAttribute('aria-pressed',id===k);try{localStorage.setItem('qz',k)}catch(e){}}
+for(const id in zs)$(id).onclick=()=>setZ(id);
+try{const k=localStorage.getItem('qz');if(k&&zs[k])setZ(k)}catch(e){}
+
+/* 설명 수준 */
+let lv='easy';
+const hints={easy:'쉽게 보기: 짧은 문장과 생활 속 비유로 설명합니다. 실험은 똑같이 해 볼 수 있어요.',full:'자세히 보기: 용어와 실제 과학 이야기, 비유의 한계까지 함께 설명합니다.'};
+function setLv(k){lv=k;document.documentElement.dataset.lv=k;$('lvE').setAttribute('aria-pressed',k==='easy');$('lvF').setAttribute('aria-pressed',k==='full');$('lvHint').textContent=hints[k];lastMsg='';if(typeof renderQuiz==='function')renderQuiz();try{localStorage.setItem('qlv',k)}catch(e){}}
+$('lvE').onclick=()=>setLv('easy');$('lvF').onclick=()=>setLv('full');
+document.documentElement.dataset.lv='easy';
+try{const k=localStorage.getItem('qlv');if(k==='full'||k==='easy'){lv=k;document.documentElement.dataset.lv=k;$('lvE').setAttribute('aria-pressed',k==='easy');$('lvF').setAttribute('aria-pressed',k==='full');$('lvHint').textContent=hints[k]}}catch(e){}
+
+/* 이중슬릿 */
+const cv=$('cv'),ctx=cv.getContext('2d');
+const sinc=x=>x===0?1:Math.sin(Math.PI*x)/(Math.PI*x);
+const fUn=y=>Math.cos(Math.PI*4*y)**2*sinc(1.1*y)**2;
+const G=u=>Math.exp(-((u/0.17)**2));
+const fOb=y=>0.5*(G(y-0.24)+G(y+0.24));
+function sample(f){for(let i=0;i<5000;i++){const y=rnd()*2-1;if(rnd()<f(y))return y}return 0}
+const NB=64;let hits=[],bins=new Array(NB).fill(0),observed=false,auto=false,flying=null,ripples=[],lastMsg='';
+function addHit(y){if(hits.length>=7000){auto=false;$('auto').setAttribute('aria-pressed',false);return}hits.push({y,j:rnd()});bins[Math.min(NB-1,Math.floor((y+1)/2*NB))]++}
+function clear(){hits=[];bins.fill(0);flying=null;ripples=[]}
+const MAXR=4000;
+let W=0,H=0;
+function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)}
+const ro=new ResizeObserver(fit);ro.observe(cv);
+function geo(){const cy=H/2+12,A=H*.38;return{sx:W*.08,bx:W*.40,scx:W*.78,hx0:W*.84,hx1:W*.97,cy,A,so:Math.max(18,H*.09),gh:Math.max(6,H*.022),Y:y=>cy+y*A}}
+function draw(){
+ const g=geo(),narrow=W<520;
+ ctx.fillStyle='#07080b';ctx.fillRect(0,0,W,H);
+ const top=g.Y(-1.05),bot=g.Y(1.05);
+ // beam
+ if(auto){ctx.strokeStyle='rgba(255,90,70,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(g.sx,g.cy);ctx.lineTo(g.bx,g.cy);ctx.stroke()}
+ // ripples
+ for(const r of ripples){const a=Math.max(0,1-r.r/(g.scx-g.bx));ctx.strokeStyle=`rgba(255,106,85,${a*.7})`;ctx.lineWidth=2;for(const s of[-1,1]){ctx.beginPath();ctx.arc(g.bx,g.cy+s*g.so,r.r,-Math.PI/2,Math.PI/2);ctx.stroke()}}
+ // source
+ ctx.fillStyle='#3a4150';ctx.fillRect(g.sx-30,g.cy-16,36,32);ctx.fillStyle='#596273';ctx.fillRect(g.sx-30,g.cy-16,36,6);ctx.fillStyle='#ff5a45';ctx.fillRect(g.sx+6,g.cy-5,6,10);
+ // barrier
+ ctx.fillStyle='#8a909e';const bw=8,s1=g.cy-g.so,s2=g.cy+g.so;
+ ctx.fillRect(g.bx-bw/2,top,bw,s1-g.gh-top);ctx.fillRect(g.bx-bw/2,s1+g.gh,bw,s2-g.gh-(s1+g.gh));ctx.fillRect(g.bx-bw/2,s2+g.gh,bw,bot-(s2+g.gh));
+ ctx.fillStyle='#b9bfcc';ctx.fillRect(g.bx-bw/2,top,2,bot-top);
+ // eye
+ if(observed){const ex=g.bx+26,ey=top+18;ctx.strokeStyle='#8ea2ff';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(ex,ey,14,8,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#8ea2ff';ctx.beginPath();ctx.arc(ex,ey,4,0,Math.PI*2);ctx.fill();ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(ex-6,ey+10);ctx.lineTo(g.bx+4,s1);ctx.moveTo(ex-2,ey+10);ctx.lineTo(g.bx+4,s2);ctx.stroke();ctx.setLineDash([])}
+ // screen
+ ctx.fillStyle='#161a22';ctx.fillRect(g.scx,top,g.hx0-g.scx,bot-top);
+ ctx.fillStyle='rgba(255,106,85,.9)';const sw=g.hx0-g.scx-6;
+ for(const h of hits)ctx.fillRect(g.scx+3+h.j*sw,g.Y(h.y)-1,2,2);
+ // histogram
+ const mx=Math.max(1,...bins),bh=(2*g.A)/NB,hw=g.hx1-g.hx0-6;
+ ctx.fillStyle='rgba(255,106,85,.75)';
+ bins.forEach((b,i)=>{if(b)ctx.fillRect(g.hx0+6,g.Y(-1)+i*bh,b/mx*hw,Math.max(1,bh-1))});
+ // flying
+ if(flying){const t=flying.t;let x,y;if(t<.45){x=g.sx+(g.bx-g.sx)*t/.45;y=g.cy+(observed?flying.s*g.so*(t/.45):0)}else if(observed){const u=(t-.45)/.55;x=g.bx+(g.scx-g.bx)*u;y=g.cy+flying.s*g.so+(g.Y(flying.y)-g.cy-flying.s*g.so)*u}
+  if(x!==undefined){ctx.fillStyle='#ffd0c8';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()}}
+ // labels
+ ctx.font='600 14px "IBM Plex Sans KR",sans-serif';ctx.textAlign='center';ctx.fillStyle='#b4bac6';
+ ctx.fillText('레이저',g.sx-10,g.cy+38);
+ ctx.fillText(narrow?'두 틈':'두 개의 틈',g.bx,top-10);
+ if(narrow)ctx.fillText('스크린',(g.scx+g.hx1)/2,top-10);else{ctx.fillText('스크린',(g.scx+g.hx0)/2,top-10);ctx.fillText('쌓인 양',(g.hx0+g.hx1)/2+3,top-10)}
+ if(observed){ctx.fillStyle='#8ea2ff';ctx.textAlign='left';ctx.fillText('관측 장치',g.bx+46,top+23)}
+}
+function message(){const n=hits.length;
+ if(lv==='easy'){
+  if(n===0)return observed?'이제 알갱이가 어느 구멍으로 가는지 지켜봅니다. 다시 쏘아 보세요.':'왼쪽 기계가 빛 알갱이를 쏩니다. 구멍 두 개를 지나 오른쪽 스크린에 점으로 찍혀요. ‘빠르게 쏘기’를 눌러 보세요.';
+  if(n<400)return '점이 쌓이고 있어요. 조금 더 모아 보세요.';
+  return observed?'줄무늬가 사라지고 두 줄만 남았어요. 지켜보기만 했는데 결과가 달라졌습니다!':'줄무늬가 생겼어요! 물결이 만드는 모양입니다. 이제 ‘관측 장치 켜기’를 눌러 보세요.'}
+ if(n===0)return observed?'관측 장치가 켜졌습니다. 이제 알갱이가 어느 틈으로 지나가는지 하나하나 지켜봅니다. 다시 쏘아 보세요.':'레이저가 빛 알갱이를 한 개씩 쏩니다. 알갱이 앞에는 틈이 두 개 뚫린 벽이 있어요. 스크린에 어떤 모양이 생길지 예상해 보세요.';
+ if(n<40)return '점이 하나씩 찍힙니다. 빛이 알갱이처럼 한 곳에 ‘탁’ 하고 부딪힌다는 뜻이에요. 아직은 아무렇게나 찍힌 것처럼 보이지요.';
+ if(n<400)return '점이 쌓이고 있습니다. 어떤 모양이 될지 조금 더 모아 보세요.';
+ return observed?'줄무늬가 사라지고 두 줄만 남았습니다. 어느 틈으로 갔는지 ‘보는’ 순간, 알갱이는 물결처럼 두 틈을 함께 지나는 성질을 잃어버립니다.':'여러 줄의 줄무늬가 보이지요? 물결 두 개가 겹칠 때 생기는 무늬입니다. 알갱이 하나하나가 두 틈을 동시에 지나 스스로와 겹친 흔적입니다.'}
+function ui(){$('cnt').textContent=hits.length.toLocaleString('ko-KR');const m=message();if(m!==lastMsg){$('st').textContent=m;lastMsg=m}$('st').classList.toggle('obs',observed)}
+function fire(){if(flying)return;const y=sample(observed?fOb:fUn);flying={t:0,y,s:y>0?1:-1,rip:false}}
+function tick(){
+ if(auto)for(let i=0;i<7;i++)addHit(sample(observed?fOb:fUn));
+ if(flying){flying.t+=1/70;if(flying.t>=.45&&!flying.rip&&!observed){flying.rip=true;ripples.push({r:0})}if(flying.t>=1){addHit(flying.y);flying=null}}
+ for(const r of ripples)r.r+=3.2;ripples=ripples.filter(r=>r.r<MAXR&&r.r<(W*.40));
+ if(W)draw();ui();requestAnimationFrame(tick)}
+$('one').onclick=fire;
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',auto);$('auto').textContent=auto?'멈추기':'빠르게 쏘기'};
+$('obs').onclick=()=>{observed=!observed;clear();$('obs').setAttribute('aria-pressed',observed);$('obs').textContent=observed?'관측 장치 끄기':'관측 장치 켜기'};
+$('clr').onclick=clear;
+for(let i=0;i<60;i++)addHit(sample(fUn));
+requestAnimationFrame(tick);
+
+/* 중첩: 동전 */
+const coin=$('coin');let heads=0,tails=0;
+const pv=()=>+$('pr').value/100;
+function tallyUI(){const n=heads+tails||1;$('bh').style.width=heads/n*100+'%';$('bt').style.width=tails/n*100+'%';
+ $('nh').textContent=`${heads}번 (${Math.round(heads/n*100)}%)`;$('nt').textContent=`${tails}번 (${Math.round(tails/n*100)}%)`}
+function look(){const h=rnd()<pv();coin.classList.remove('spin');coin.classList.toggle('tail',!h);h?heads++:tails++;$('cst').textContent=`관측 결과: ${h?'앞':'뒤'}면으로 정해졌습니다`;tallyUI()}
+$('look').onclick=()=>{if(coin.classList.contains('spin'))look();else{coin.classList.remove('tail');coin.classList.add('spin');$('cst').textContent='도는 중: 앞과 뒤가 겹친 상태';setTimeout(look,500)}};
+$('spin').onclick=()=>{coin.classList.remove('tail');coin.classList.add('spin');$('cst').textContent='도는 중: 앞과 뒤가 겹친 상태'};
+$('look100').onclick=()=>{for(let i=0;i<99;i++)rnd()<pv()?heads++:tails++;look()};
+$('pr').oninput=()=>{$('pro').textContent=$('pr').value+'%'};
+$('creset').onclick=()=>{heads=tails=0;tallyUI()};
+tallyUI();
+
+/* 불확정성 */
+const sx=$('cx'),sp=$('cp');
+function curve(svg,sig,col){const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;const pad=14,base=h-24,top=16,N=120;let d='';
+ for(let i=0;i<=N;i++){const u=-1+2*i/N,yv=Math.exp(-(u*u)/(2*sig*sig));const x=pad+(w-2*pad)*i/N,y=base-(base-top)*yv;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ svg.innerHTML=`<line x1="${pad}" y1="${base}" x2="${w-pad}" y2="${base}" stroke="var(--line)" stroke-width="2"/><path d="${d}L${w-pad} ${base}L${pad} ${base}Z" fill="${col}" fill-opacity=".18"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3"/>`}
+function unc(){const v=+$('ux').value/100,sig=0.5*Math.pow(0.1,v),sp2=0.025/sig;
+ curve(sx,sig,'var(--red)');curve(sp,sp2,'var(--blue)');
+ $('uxo').textContent=v<.25?'대충':v<.6?'보통':v<.85?'정확히':'아주 정확히';
+ const lab=s=>s<.08?'아주 좁음':s<.18?'좁음':s<.32?'보통':'넓음';$('vx').textContent=lab(sig);$('vp').textContent=lab(sp2)}
+$('ux').oninput=unc;const ro2=new ResizeObserver(unc);ro2.observe(sx);
+
+/* 터널링 */
+const P=t=>Math.exp(-0.8*t);
+function tunUI(){const t=+$('wt').value;$('wto').textContent=t;$('wall').style.width=(8+t*6)+'px';const p=P(t)*100;$('tp').textContent=(p<1?p.toFixed(2):p.toFixed(1))+'%'}
+function throwBalls(){const t=+$('wt').value;let pass=0;for(let i=0;i<100;i++)if(rnd()<P(t))pass++;
+ $('tl').innerHTML='<span class="d"></span>'.repeat(100-pass);
+ $('tr').innerHTML='<span class="d"></span>'.repeat(pass);$('nb').textContent=100-pass;$('np').textContent=pass}
+$('wt').oninput=()=>{tunUI();throwBalls()};$('throw').onclick=throwBalls;tunUI();throwBalls();
+
+/* 얽힘 */
+let ne=0,no=0;
+function openPair(){const up=rnd()<.5;const A=$('aA'),B=$('aB');A.textContent=up?'↑':'↓';B.textContent=up?'↓':'↑';A.className='arrow '+(up?'up':'down');B.className='arrow '+(up?'down':'up');
+ $('tA').textContent=up?'위로 나옴':'아래로 나옴';$('tB').textContent=up?'아래로 나옴':'위로 나옴';ne++;no++;$('ne').textContent=ne;$('no').textContent=no}
+$('open').onclick=openPair;$('open10').onclick=()=>{for(let i=0;i<10;i++)openPair()};
+$('ereset').onclick=()=>{ne=no=0;$('ne').textContent=0;$('no').textContent=0;for(const k of['aA','aB']){$(k).textContent='?';$(k).className='arrow'}$('tA').textContent=$('tB').textContent='아직 열지 않음'};
+
+/* 퀴즈 */
+const QE=[
+ {q:'두 구멍 실험에서 ‘관측 장치’를 켜고 지켜보면 줄무늬는 어떻게 되나요?',o:['줄무늬가 사라진다','줄무늬가 더 많아진다'],a:0,e:'지켜보기만 해도 결과가 달라집니다. 작은 세계의 신기한 점이에요.'},
+ {q:'탁자 위에서 돌고 있는 동전은 언제 앞뒤가 정해지나요?',o:['던지기 전부터 정해져 있다','멈춰서 볼 때 정해진다'],a:1,e:'작은 알갱이도 보는 순간 하나로 정해집니다. 이것이 ‘중첩’이에요.'},
+ {q:'아주 작은 알갱이가 벽을 만나면 어떻게 되나요?',o:['언제나 튕겨 나온다','가끔은 벽을 통과한다'],a:1,e:'벽이 얇을수록 더 자주 통과합니다. 해가 빛나는 것도 이 덕분이에요.'},
+ {q:'짝지은 두 알갱이 중 서울 상자에서 위(↑)가 나왔어요. 뉴욕 상자는요?',o:['아래(↓)가 나온다','아무거나 나온다'],a:0,e:'짝지은 알갱이는 멀리 있어도 언제나 반대로 나옵니다. 이것이 ‘얽힘’이에요.'}];
+const Q=[
+ {q:'이중슬릿 실험에서 관측 장치를 켜면 스크린에 어떤 변화가 생기나요?',o:['줄무늬가 더 선명해진다','줄무늬가 사라지고 두 줄만 남는다','점이 하나도 찍히지 않는다'],a:1,e:'어느 틈으로 갔는지 확인하는 순간 물결처럼 겹치는 성질이 사라져 줄무늬가 없어집니다.'},
+ {q:'‘중첩’을 가장 잘 설명한 것은 무엇인가요?',o:['입자가 두 개로 쪼개지는 것','측정 장비가 부정확해서 생기는 오차','관측 전에는 여러 상태가 겹쳐 있다가 관측하면 하나로 정해지는 것'],a:2,e:'돌고 있는 동전처럼, 관측하기 전에는 결과가 정해져 있지 않습니다.'},
+ {q:'입자의 위치를 아주 정확하게 알아내면 어떻게 되나요?',o:['속도(운동량)도 함께 정확해진다','속도(운동량)는 더 불분명해진다','입자가 사라진다'],a:1,e:'불확정성 원리에 따라 위치와 속도를 동시에 정확히 알 수는 없습니다.'},
+ {q:'얽힘을 이용해도 할 수 없는 일은 무엇인가요?',o:['빛보다 빠르게 메시지 보내기','멀리 떨어진 두 입자의 결과가 서로 반대임을 확인하기','양자암호 같은 보안 기술 연구'],a:0,e:'각자의 결과는 무작위라서, 서로 연락해 비교하기 전에는 아무 정보도 전달되지 않습니다.'}];
+let score=0,QS=Q;
+const qz=$('qz');
+function renderQuiz(){QS=lv==='easy'?QE:Q;score=0;$('score').textContent=0;
+qz.innerHTML=QS.map((x,i)=>`<div class="card q" id="q${i}"><h3>${i+1}. ${x.q}</h3><div class="opts">${x.o.map((t,j)=>`<button class="btn" data-q="${i}" data-o="${j}">${t}</button>`).join('')}</div><div class="fb" id="fb${i}" aria-live="polite"></div></div>`).join('')}
+renderQuiz();
+qz.addEventListener('click',ev=>{const b=ev.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,card=$('q'+i);if(card.dataset.done)return;card.dataset.done=1;
+ const ok=j===QS[i].a;card.querySelectorAll('button').forEach((x,k)=>{if(k===QS[i].a)x.classList.add('ok');else if(k===j)x.classList.add('no');x.disabled=true});
+ if(ok)score++;$('score').textContent=score;$('fb'+i).textContent=(ok?'정답입니다. ':'아쉬워요. ')+QS[i].e});
+}
+</script>
+</body>
+</html>
